@@ -11,10 +11,11 @@ rows = []
 for f in forks:
     n = f['name']; o = src.get(n) or src.get(n.replace('-AleReb','')) or {}
     orig = (o.get('name') or n)
-    text = (orig + ' ' + (o.get('description') or '')).lower()
+    desc = f.get('description') or o.get('description') or ''
+    text = (orig + ' ' + desc).lower()
     cats = [c for c, rx in CATS if re.search(rx, text)] or ["Software y otros"]
     up = (o.get('parent') or {})
-    rows.append(dict(name=n, orig=orig, desc=o.get('description') or '', lang=(o.get('primaryLanguage') or {}).get('name') or '—',
+    rows.append(dict(name=n, orig=orig, desc=desc, lang=(o.get('primaryLanguage') or {}).get('name') or '—',
         pushed=(o.get('pushedAt') or '')[:10], stars=o.get('stargazerCount', 0), cats=cats,
         upstream=f"{up['owner']['login']}/{up['name']}" if o.get('isFork') and up else ''))
 rows.sort(key=lambda r: r['pushed'], reverse=True)
